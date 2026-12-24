@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --zm-canvas: #F5F7FA;
+  --zm-surface: #FFFFFF;
+  --zm-surface-alt: #EFF3F8;
+  --zm-surface-hover: #EBF0F6;
+  --zm-border: #E2E7EF;
+  --zm-ink: #171D26;
+  --zm-ink-muted: #4E5B6E;
+  --zm-ink-subtle: #6B7789;
+  --zm-accent: #0B5CFF;
+  --zm-accent-hover: #0047D9;
+  --zm-accent-soft: #E8F0FF;
+  --zm-orange: #F26D21;
+  --zm-orange-hover: #DB5C14;
+  --zm-danger: #E02826;
+  --zm-danger-hover: #C01F1D;
+  --zm-success: #16A34A;
+  --zm-stage: #111318;
+  --zm-stage-panel: #1A1D24;
+  --zm-stage-border: #2A2E38;
+  --zm-stage-ink: #F2F4F8;
+  --zm-stage-muted: #A1AAB8;
+}
+
+.dark {
+  --zm-canvas: #12141A;
+  --zm-surface: #1A1D24;
+  --zm-surface-alt: #232732;
+  --zm-surface-hover: #292E3A;
+  --zm-border: #2C313E;
+  --zm-ink: #F2F4F8;
+  --zm-ink-muted: #B0B8C7;
+  --zm-ink-subtle: #8A93A4;
+  --zm-accent: #3B7CFF;
+  --zm-accent-hover: #528CFF;
+  --zm-accent-soft: #1B2A4A;
+  --zm-orange: #F26D21;
+  --zm-orange-hover: #FF7F36;
+  --zm-danger: #EF4444;
+  --zm-danger-hover: #DC2626;
+  --zm-success: #22C55E;
+  --zm-stage: #0D0F13;
+  --zm-stage-panel: #171A21;
+  --zm-stage-border: #262A34;
+  --zm-stage-ink: #F2F4F8;
+  --zm-stage-muted: #A1AAB8;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--zm-canvas);
+  color: var(--zm-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slim modern scrollbars */
+.zm-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.zm-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.zm-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(110, 122, 140, 0.35);
+  border-radius: 999px;
+}
+.zm-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(110, 122, 140, 0.55);
+}
+
+/* Subtle dot grid for whiteboard canvas */
+.wb-surface {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(23, 29, 38, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes float-reaction {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.75);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0px) scale(1.08);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-96px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-136px) scale(0.9);
+  }
+}
+
+.animate-float-reaction {
+  animation: float-reaction 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes panel-in {
+  0% { opacity: 0.75; transform: translateX(18px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.animate-panel-in {
+  animation: panel-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modal-in {
+  0% { opacity: 0; transform: scale(0.97) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-modal-in {
+  animation: modal-in 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-reaction,
+  .animate-panel-in,
+  .animate-modal-in {
+    animation: none;
+  }
+}

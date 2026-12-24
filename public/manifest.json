@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "OpenZoom",
+  "short_name": "OpenZoom",
+  "description": "Fast video meetings, screen sharing, whiteboard, and live chat powered by SQLite WAL and binary WebSocket RPC.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0B5CFF",
+  "background_color": "#F7F9FC",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
